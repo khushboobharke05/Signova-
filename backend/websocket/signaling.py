@@ -119,6 +119,8 @@ async def signal_endpoint(
                 continue
 
             msg_type = msg.get("type", "")
+            if msg_type == "ping":
+                continue
             target = msg.get("to")
 
             if msg_type in RELAY_TYPES:

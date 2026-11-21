@@ -51,6 +51,9 @@ async def chat_endpoint(
             except json.JSONDecodeError:
                 continue
 
+            if msg.get("type") == "ping":
+                continue
+
             if msg.get("type") != "message":
                 continue
 

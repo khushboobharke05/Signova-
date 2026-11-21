@@ -43,6 +43,7 @@ export function useChat(
   const [error, setError] = useState<string | null>(null);
 
   const wsRef = useRef<WebSocket | null>(null);
+  const pingTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const mountedRef = useRef(true);
 
   const isSelf = useCallback(
@@ -91,10 +92,25 @@ export function useChat(
 
     wsRef.current = ws;
 
+    const clearPing = () => {
+      if (pingTimerRef.current) {
+        clearInterval(pingTimerRef.current);
+        pingTimerRef.current = null;
+      }
+    };
+
     ws.onopen = () => {
       if (!mountedRef.current) return;
       setIsConnected(true);
       setError(null);
+
+      // Keepalive ping every 25s for proxy/Render idle timeout
+      clearPing();
+      pingTimerRef.current = setInterval(() => {
+        if (ws.readyState === WebSocket.OPEN) {
+          ws.send(JSON.stringify({ type: 'ping' }));
+        }
+      }, 25_000);
     };
 
     ws.onmessage = (ev) => {
@@ -135,12 +151,14 @@ export function useChat(
 
     ws.onclose = () => {
       if (!mountedRef.current) return;
+      clearPing();
       setIsConnected(false);
       setError('Chat disconnected. Messages shown are from before disconnection.');
     };
 
     return () => {
       mountedRef.current = false;
+      clearPing();
       ws.close();
       wsRef.current = null;
     };
