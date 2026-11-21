@@ -8,14 +8,26 @@ from config import get_settings
 settings = get_settings()
 
 db_url = settings.DATABASE_URL
-# Automatically normalize Render / Heroku postgresql URLs for asyncpg
+connect_args = {}
+
+# Automatically normalize PostgreSQL URLs for asyncpg (Neon, Render, Supabase)
 if db_url.startswith("postgres://"):
     db_url = db_url.replace("postgres://", "postgresql+asyncpg://", 1)
 elif db_url.startswith("postgresql://") and not db_url.startswith("postgresql+"):
     db_url = db_url.replace("postgresql://", "postgresql+asyncpg://", 1)
 
+# Handle SSL cleanly for remote PostgreSQL instances (such as Neon)
+if "asyncpg" in db_url:
+    import re
+    if "sslmode=" in db_url:
+        db_url = re.sub(r"[?&]sslmode=[^&]+", "", db_url)
+        if db_url.endswith("?"):
+            db_url = db_url[:-1]
+    connect_args = {"ssl": True}
+
 engine = create_async_engine(
     db_url,
+    connect_args=connect_args,
     echo=False,
     future=True,
 )
