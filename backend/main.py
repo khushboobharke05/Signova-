@@ -39,7 +39,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins_list,
-    allow_origin_regex=r"https?://.*\.vercel\.app",
+    allow_origin_regex=r"https?://.*(\.vercel\.app|\.onrender\.com|localhost(:\d+)?)",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -61,8 +61,19 @@ app.include_router(chat_ws.router)
 
 
 # ---------------------------------------------------------------------------
-# Health check
+# Health & Status Checks
 # ---------------------------------------------------------------------------
+@app.get("/", tags=["meta"])
+async def root():
+    return {
+        "service": "Signova API",
+        "status": "online",
+        "docs": "/docs",
+        "health": "/health",
+        "version": "1.0.0",
+    }
+
+
 @app.get("/health", tags=["meta"])
 async def health():
     return {"status": "ok", "service": "signova-backend"}
