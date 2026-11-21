@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF8FD;
+    color: #241E34;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Subtle delicate mesh gradients & custom utilities */
+.bg-mesh-soft {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(237, 231, 246, 0.7) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(221, 214, 254, 0.45) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(244, 240, 250, 0.8) 0px, transparent 50%);
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, #4C1D95 0%, #7C3AED 50%, #9333EA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

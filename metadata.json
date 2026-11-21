@@ -1,0 +1,6 @@
+{
+  "name": "SIGNOVA — Indian Sign Language AI Communication Platform",
+  "description": "Inclusive AI-powered communication platform bridging hearing individuals and Indian Sign Language (ISL) users through real-time bidirectional video and caption translation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
