@@ -228,14 +228,6 @@ When hosting frontend and backend on separate domains (e.g., Frontend on `https:
 
 ---
 
-## 🔒 Security & Privacy
-
-- **No Plaintext Passwords**: Passwords are encrypted server-side using industry-standard `bcrypt` with automatic salting.
-- **Stateless Authorization**: Protected REST and WebSocket routes enforce HMAC-SHA256 JWT tokens.
-- **Peer-to-Peer Privacy**: Audio and video media streams travel directly between peers over encrypted WebRTC DTLS-SRTP connections; media frames never pass through third-party servers.
-- **Clean Git Repository**: All local database files (`*.db`), secrets (`.env`), Python caches, OS metadata (`.DS_Store`), and virtual environments are excluded from source control.
-
----
 
 ## 📄 License
 
